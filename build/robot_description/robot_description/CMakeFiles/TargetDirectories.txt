@@ -1,0 +1,11 @@
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/uninstall.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/robot_description_uninstall.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/wheel_tf2_broadcaster.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/tf_to_odom.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/test.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/edit_cache.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/rebuild_cache.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/list_install_components.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/install.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/install/local.dir
+/home/noha/mini_car_fixed/mini_car/build/robot_description/CMakeFiles/install/strip.dir

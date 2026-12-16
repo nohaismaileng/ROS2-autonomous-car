@@ -1,0 +1,1 @@
+ament_cmake_symlink_install_targets("TARGET_FILES" "/home/noha/mini_car_fixed/mini_car/build/robot_description/wheel_tf2_broadcaster" "TARGETS" "wheel_tf2_broadcaster" "DESTINATION" "lib/robot_description")
