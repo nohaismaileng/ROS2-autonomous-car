@@ -1,0 +1,9 @@
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/uninstall.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/mini_car_uninstall.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/test.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/edit_cache.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/rebuild_cache.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/list_install_components.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/install.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/install/local.dir
+/home/noha/mini_car_fixed/mini_car/build/mini_car/CMakeFiles/install/strip.dir
