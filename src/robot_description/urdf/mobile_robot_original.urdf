@@ -1,0 +1,288 @@
+<?xml version="1.0"?>
+<robot name="mobile_robot">
+
+<link name="base_link">
+ <visual>
+        <geometry>
+            <box size = "2.0 1.0 0.5" />
+        </geometry>
+        <material name="grey">
+            <color rgba="0.5 0.5 0.5 1"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <box
+                size = "2.0 1.0 0.5"
+            />
+        </geometry>
+    </collision>
+    <inertial> <!--inertial properties of the link mass, inertia matix-->
+        <mass value = "1.14395"/>
+        <inertia
+            ixx= "0.095329"
+            ixy= " 0"
+            ixz="0"
+            iyy="0.381317"
+            iyz="0"
+            izz="0.47664" />
+    </inertial>
+</link>
+
+<link name="right_wheel">
+    <visual>
+    <origin xyz="0 0 0" rpy="1.57075 0 0"/>
+        <geometry>
+            <cylinder
+                radius = "0.4"
+                length = "0.2" />
+        </geometry>
+        <material name="red">
+            <color rgba="0.5 0 0 1"/>
+        </material>
+    </visual>
+    <collision name='collision'>
+    <origin xyz="0 0 0" rpy="1.57075 0 0"/>
+        <geometry>
+            <cylinder
+                radius = "0.4"
+                length = "0.2" />
+        </geometry>
+    </collision>
+
+    <inertial>
+        <mass value ="1"/>
+        <inertia
+            ixx = "0.043333" 
+            iyy = "0.043333"
+            izz = "0.08"      
+            ixy = "0"
+            ixz = "0"
+            iyz = "0"
+        />
+    </inertial> 
+   
+</link>
+
+
+<!--The same as left wheel but with different position-->
+<link name='left_wheel'>
+    <inertial>
+        <mass value ="1"/>
+         <inertia
+           ixx = "0.043333" 
+            iyy = "0.043333"
+            izz = "0.08"      
+            ixy = "0"
+            ixz = "0"
+            iyz = "0"
+        />
+    </inertial>
+    <visual>
+    <origin xyz="0 0 0" rpy="1.57075 0 0"/>
+        <geometry>
+            <cylinder
+                radius = "0.4"
+                length = "0.2" />
+        </geometry>
+        <material name="red">
+            <color rgba="0.5 0 0.5 1"/>
+        </material>
+    </visual>
+    <collision name='collision'>
+    <origin xyz="0 0 0" rpy="1.57075 0 0"/>
+        <geometry>
+            <cylinder
+                radius = "0.4"
+                length = "0.2" />
+        </geometry>
+    </collision>
+</link>
+
+<joint name='right_wheel_joint' type='continuous'>
+    <parent link='base_link'/>
+    <child link='right_wheel'/>
+    <origin xyz='0.8 -0.6 0' rpy='0 0 0'/>
+    <axis xyz='0 1 0'/>
+</joint>
+
+<joint name='left_wheel_joint' type='continuous'>
+    <parent link='base_link'/>
+    <child link='left_wheel'/>
+    <origin xyz='0.8 0.6 0' rpy='0 0 0'/>
+    <axis xyz='0 1 0'/>
+</joint>
+
+<!--caster wheel-->
+<link name='caster'>
+    <inertial>
+        <mass value ="1"/>
+        <inertia
+            ixx = "0.016" 
+            iyy = "0.016"
+            izz = "0.016"      
+            ixy = "0"
+            ixz = "0"
+            iyz = "0"
+        />
+    </inertial>
+
+    <visual>
+        <geometry>
+            
+                <sphere radius="0.2"/>
+        </geometry>
+        
+    </visual>
+    <collision >
+        <geometry>
+            <sphere radius="0.2"/>
+        </geometry>
+    </collision>
+    
+</link>
+    <joint name='caster_joint' type='fixed'>
+        <parent link='base_link'/>
+        <child link='caster'/>
+        <origin xyz='-0.8 0 -0.25' rpy='0 0 0'/>
+    </joint>
+
+<link name="laser_sensor">
+    <visual>
+        <geometry>
+            <cylinder
+                radius = "0.05"
+                length = "0.2" />
+        </geometry>
+        <material name="blue">
+            <color rgba="0 0 0.5 1"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <cylinder
+                radius = "0.05"
+                length = "0.2" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value ="0.5"/>
+        <inertia
+            ixx = "0.001"
+            iyy = "0.001"
+            izz = "0.001"
+            ixy = "0"
+            ixz = "0"
+            iyz = "0"
+        />
+    </inertial>
+</link>
+
+<joint name='laser_joint' type='fixed'>
+    <parent link='base_link'/>
+    <child link='laser_sensor'/>
+    <origin xyz='0 0 0.3' rpy='0 0 0'/>
+
+</joint>
+
+<gazebo reference="laser_sensor">
+    <sensor name='gpu_lidar' type='gpu_lidar'>
+    <topic>lidar</topic>
+    <update_rate>10</update_rate>
+    <gz_frame_id>laser_sensor</gz_frame_id> 
+    <ray>                                                                                                        
+        <scan>
+            <horizontal>
+                <samples>640</samples>
+                <resolution>1</resolution>
+                <min_angle>-1.396263</min_angle>
+                <max_angle>1.396263</max_angle>
+            </horizontal>
+            <vertical>
+                <samples>1</samples>
+                <resolution>0.01</resolution>
+                <min_angle>0</min_angle>
+                <max_angle>0</max_angle>
+            </vertical>
+        </scan>
+        <range>
+            <min>0.08</min>
+            <max>10.0</max>
+            <resolution>0.01</resolution>
+        </range>
+    </ray>
+    <always_on>1</always_on>
+    <visualize>true</visualize>
+</sensor>
+</gazebo>
+
+<link name="imu_sensor">
+    <visual>
+        <geometry>
+            <box size = "0.1 0.1 0.05" />
+        </geometry>
+        <material name="green">
+            <color rgba="0 0.5 0 1"/>
+        </material>
+    </visual>
+    <collision>
+        <geometry>
+            <box size = "0.1 0.1 0.05" />
+        </geometry>
+    </collision>
+    <inertial>
+        <mass value ="0.2"/>
+        <inertia
+            ixx = "0.0001"
+            iyy = "0.0001"
+            izz = "0.0001"
+            ixy = "0"
+            ixz = "0"
+            iyz = "0"
+        />
+    </inertial>
+        </link>
+
+<joint name='imu_joint' type='fixed'>
+    <parent link='base_link'/>
+    <child link='imu_sensor'/>
+    <origin xyz='0 0 0.2' rpy='0 0 0'/>
+</joint>
+<gazebo reference="imu_sensor">
+<sensor name="imu_sensor" type="imu">
+    <always_on>1</always_on>
+    <update_rate>1</update_rate>
+    <visualize>true</visualize>
+    <gz_frame_id>imu_sensor</gz_frame_id>
+    <topic>imu</topic>
+</sensor>
+</gazebo>
+
+
+<gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+        <topic>/joint_states</topic>
+        <joint_name>left_wheel_joint</joint_name>
+        <joint_name>right_wheel_joint</joint_name>
+        
+    </plugin> 
+</gazebo>
+
+<gazebo>
+<plugin
+    filename="gz-sim-diff-drive-system"
+    name="gz::sim::systems::DiffDrive">
+    <left_joint>left_wheel_joint</left_joint>
+    <right_joint>right_wheel_joint</right_joint>
+    <wheel_separation>1.2</wheel_separation>
+    <wheel_radius>0.4</wheel_radius>
+    <odom_publish_frequency>10</odom_publish_frequency>
+    <topic>cmd_vel</topic>
+    <odom_topic>odom</odom_topic>
+    <tf_topic>tf</tf_topic>
+    <frame_id>odom</frame_id>
+    <child_frame_id>base_link</child_frame_id>
+</plugin>
+</gazebo>
+
+</robot>

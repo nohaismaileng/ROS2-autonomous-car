@@ -1,0 +1,228 @@
+<?xml version="1.0"?>
+<!--
+  mobile_robot  (fixed for Nav2 / SLAM on ROS 2 Jazzy + Gazebo Harmonic)
+
+  What changed compared to mobile_robot_original.urdf (same body + wheel SIZES):
+    1. Drive axle is now at base_link (x = 0).  Gazebo's DiffDrive plugin publishes
+       odom -> base_link as the pose of the AXLE CENTRE.  In the original the axle was
+       0.8 m in front of base_link, so every time the robot turned, the TF tree
+       disagreed with where the lidar really was -> smeared SLAM maps, AMCL drift.
+    2. Two frictionless casters (front + rear) instead of one rear caster, at the
+       correct height (original caster stuck out 5 cm below the wheels).
+    3. Lidar raised above the wheels (wheel top is z = 0.4) and made 360 deg.
+       Original: 160 deg FOV at z = 0.3, so it scanned its own wheels as obstacles.
+    4. Lidar topic is /scan (Nav2 / slam_toolbox default).
+    5. Real inertia for the chassis; wheel inertia about the correct (y) axis;
+       wheel/caster friction set; odometry published at 50 Hz.
+-->
+<robot name="mobile_robot">
+
+  <!-- ===================== chassis (2.0 x 1.0 x 0.5), centred on base_link ===================== -->
+  <link name="base_link">
+    <visual>
+      <geometry><box size="2.0 1.0 0.5"/></geometry>
+      <material name="grey"><color rgba="0.5 0.5 0.5 1"/></material>
+    </visual>
+    <collision>
+      <geometry><box size="2.0 1.0 0.5"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="5.0"/>
+      <!-- solid box m/12*(b^2+c^2): ixx 1.0x0.5 , iyy 2.0x0.5 , izz 2.0x1.0 -->
+      <inertia ixx="0.520833" ixy="0" ixz="0" iyy="1.770833" iyz="0" izz="2.083333"/>
+    </inertial>
+  </link>
+
+  <!-- ===================== drive wheels (radius 0.4, width 0.2, separation 1.2) ===================== -->
+  <link name="right_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.4" length="0.2"/></geometry>
+      <material name="red"><color rgba="0.5 0 0 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.4" length="0.2"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="1"/>
+      <!-- wheel spins about link-y: iyy = 1/2 m r^2, ixx = izz = m/12 (3r^2 + l^2) -->
+      <inertia ixx="0.043333" ixy="0" ixz="0" iyy="0.08" iyz="0" izz="0.043333"/>
+    </inertial>
+  </link>
+
+  <link name="left_wheel">
+    <visual>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.4" length="0.2"/></geometry>
+      <material name="purple"><color rgba="0.5 0 0.5 1"/></material>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.4" length="0.2"/></geometry>
+    </collision>
+    <inertial>
+      <mass value="1"/>
+      <inertia ixx="0.043333" ixy="0" ixz="0" iyy="0.08" iyz="0" izz="0.043333"/>
+    </inertial>
+  </link>
+
+  <joint name="right_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="right_wheel"/>
+    <origin xyz="0 -0.6 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <joint name="left_wheel_joint" type="continuous">
+    <parent link="base_link"/>
+    <child link="left_wheel"/>
+    <origin xyz="0 0.6 0" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+  </joint>
+
+  <!-- ===================== casters (radius 0.2 -> bottom at z = -0.4 = wheel bottom) ===================== -->
+  <link name="front_caster">
+    <visual><geometry><sphere radius="0.2"/></geometry></visual>
+    <collision><geometry><sphere radius="0.2"/></geometry></collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.008" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+
+  <link name="rear_caster">
+    <visual><geometry><sphere radius="0.2"/></geometry></visual>
+    <collision><geometry><sphere radius="0.2"/></geometry></collision>
+    <inertial>
+      <mass value="0.5"/>
+      <inertia ixx="0.008" ixy="0" ixz="0" iyy="0.008" iyz="0" izz="0.008"/>
+    </inertial>
+  </link>
+
+  <joint name="front_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="front_caster"/>
+    <origin xyz="0.8 0 -0.2" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="rear_caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="rear_caster"/>
+    <origin xyz="-0.8 0 -0.2" rpy="0 0 0"/>
+  </joint>
+
+  <!-- friction: grippy wheels, slippery casters (otherwise the casters drag and the robot can't turn) -->
+  <gazebo reference="right_wheel"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="left_wheel"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+  <gazebo reference="front_caster"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+  <gazebo reference="rear_caster"><mu1>0.0</mu1><mu2>0.0</mu2></gazebo>
+
+  <!-- ===================== lidar: above the wheels (wheel top = 0.4), 360 deg ===================== -->
+  <link name="laser_sensor">
+    <visual>
+      <geometry><cylinder radius="0.05" length="0.1"/></geometry>
+      <material name="blue"><color rgba="0 0 0.5 1"/></material>
+    </visual>
+    <!-- visual-only mast so the lidar does not look like it is floating -->
+    <visual>
+      <origin xyz="0 0 -0.15" rpy="0 0 0"/>
+      <geometry><cylinder radius="0.02" length="0.2"/></geometry>
+      <material name="mast"><color rgba="0.2 0.2 0.2 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="laser_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser_sensor"/>
+    <origin xyz="0 0 0.5" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="laser_sensor">
+    <sensor name="gpu_lidar" type="gpu_lidar">
+      <topic>scan</topic>
+      <update_rate>10</update_rate>
+      <gz_frame_id>laser_sensor</gz_frame_id>
+      <always_on>1</always_on>
+      <visualize>false</visualize>
+      <ray>
+        <scan>
+          <horizontal>
+            <samples>720</samples>
+            <resolution>1</resolution>
+            <min_angle>-3.14159</min_angle>
+            <max_angle>3.14159</max_angle>
+          </horizontal>
+          <vertical>
+            <samples>1</samples>
+            <resolution>1</resolution>
+            <min_angle>0</min_angle>
+            <max_angle>0</max_angle>
+          </vertical>
+        </scan>
+        <range>
+          <min>0.12</min>
+          <max>10.0</max>
+          <resolution>0.01</resolution>
+        </range>
+      </ray>
+    </sensor>
+  </gazebo>
+
+  <!-- ===================== IMU (not required by Nav2, kept from the original) ===================== -->
+  <link name="imu_sensor">
+    <visual>
+      <geometry><box size="0.1 0.1 0.05"/></geometry>
+      <material name="green"><color rgba="0 0.5 0 1"/></material>
+    </visual>
+    <inertial>
+      <mass value="0.2"/>
+      <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="imu_sensor"/>
+    <origin xyz="0 0 0.3" rpy="0 0 0"/>
+  </joint>
+
+  <gazebo reference="imu_sensor">
+    <sensor name="imu_sensor" type="imu">
+      <always_on>1</always_on>
+      <update_rate>50</update_rate>
+      <visualize>false</visualize>
+      <gz_frame_id>imu_sensor</gz_frame_id>
+      <topic>imu</topic>
+    </sensor>
+  </gazebo>
+
+  <!-- ===================== Gazebo plugins ===================== -->
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system" name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>1.2</wheel_separation>
+      <wheel_radius>0.4</wheel_radius>
+      <odom_publish_frequency>50</odom_publish_frequency>
+      <topic>cmd_vel</topic>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+  </gazebo>
+
+</robot>
