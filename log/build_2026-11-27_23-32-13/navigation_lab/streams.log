@@ -1,0 +1,71 @@
+[0.007s] Invoking command in '/home/noha/mini_car_fixed/mini_car/build/navigation_lab': CMAKE_PREFIX_PATH=/home/noha/mini_car_fixed/mini_car/install/robot_description:/home/noha/mini_car_fixed/mini_car/install/navigation_lab:/home/noha/mini_car_fixed/mini_car/install/robot_control:/home/noha/mini_car_fixed/mini_car/install/mini_car:/home/noha/mini_car_fixed/mini_car/install/def_controller:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/noha/mini_car_fixed/mini_car/src/navigation_lab -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/noha/mini_car_fixed/mini_car/install/navigation_lab
+[0.051s] -- The C compiler identification is GNU 13.3.0
+[0.099s] -- The CXX compiler identification is GNU 13.3.0
+[0.113s] -- Detecting C compiler ABI info
+[0.192s] -- Detecting C compiler ABI info - done
+[0.199s] -- Check for working C compiler: /usr/bin/cc - skipped
+[0.199s] -- Detecting C compile features
+[0.199s] -- Detecting C compile features - done
+[0.206s] -- Detecting CXX compiler ABI info
+[0.288s] -- Detecting CXX compiler ABI info - done
+[0.296s] -- Check for working CXX compiler: /usr/bin/c++ - skipped
+[0.296s] -- Detecting CXX compile features
+[0.297s] -- Detecting CXX compile features - done
+[0.300s] -- Found ament_cmake: 2.5.6 (/opt/ros/jazzy/share/ament_cmake/cmake)
+[0.431s] -- Found Python3: /usr/bin/python3 (found version "3.12.3") found components: Interpreter 
+[0.485s] -- Override CMake install command with custom implementation using symlinks instead of copying resources
+[0.520s] -- Found nav2_map_server: 1.3.13 (/opt/ros/jazzy/share/nav2_map_server/cmake)
+[0.524s] -- Setting yaml-cpp_DIR to: '/opt/ros/jazzy/share/yaml_cpp_vendor/cmake/../../../opt/yaml_cpp_vendor/share/cmake/yaml-cpp'
+[0.562s] -- Found rosidl_generator_c: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_c/cmake)
+[0.574s] -- Found rosidl_generator_cpp: 4.6.9 (/opt/ros/jazzy/share/rosidl_generator_cpp/cmake)
+[0.591s] -- Using all available rosidl_typesupport_c: rosidl_typesupport_fastrtps_c;rosidl_typesupport_introspection_c
+[0.607s] -- Using all available rosidl_typesupport_cpp: rosidl_typesupport_fastrtps_cpp;rosidl_typesupport_introspection_cpp
+[0.742s] -- Found rmw_implementation_cmake: 7.3.3 (/opt/ros/jazzy/share/rmw_implementation_cmake/cmake)
+[0.745s] -- Found rmw_fastrtps_cpp: 8.4.4 (/opt/ros/jazzy/share/rmw_fastrtps_cpp/cmake)
+[0.819s] -- Found OpenSSL: /usr/lib/x86_64-linux-gnu/libcrypto.so (found version "3.0.13")  
+[0.838s] -- Found FastRTPS: /opt/ros/jazzy/include (Required is at least version "2.13") 
+[0.860s] -- Using RMW implementation 'rmw_fastrtps_cpp' as default
+[1.095s] -- Found eigen3_cmake_module: 0.3.1 (/opt/ros/jazzy/share/eigen3_cmake_module/cmake)
+[1.096s] -- Found Eigen3: TRUE (found version "3.4.0") 
+[1.096s] -- Ensuring Eigen3 include directory is part of orocos-kdl CMake target
+[1.184s] -- Found nav2_amcl: 1.3.13 (/opt/ros/jazzy/share/nav2_amcl/cmake)
+[1.239s] -- Found nav2_bringup: 1.3.13 (/opt/ros/jazzy/share/nav2_bringup/cmake)
+[1.243s] -- Found nav2_core: 1.3.13 (/opt/ros/jazzy/share/nav2_core/cmake)
+[1.457s] -- Configuring done (1.4s)
+[1.465s] -- Generating done (0.0s)
+[1.468s] -- Build files have been written to: /home/noha/mini_car_fixed/mini_car/build/navigation_lab
+[1.476s] Invoked command in '/home/noha/mini_car_fixed/mini_car/build/navigation_lab' returned '0': CMAKE_PREFIX_PATH=/home/noha/mini_car_fixed/mini_car/install/robot_description:/home/noha/mini_car_fixed/mini_car/install/navigation_lab:/home/noha/mini_car_fixed/mini_car/install/robot_control:/home/noha/mini_car_fixed/mini_car/install/mini_car:/home/noha/mini_car_fixed/mini_car/install/def_controller:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake /home/noha/mini_car_fixed/mini_car/src/navigation_lab -DAMENT_CMAKE_SYMLINK_INSTALL=1 -DCMAKE_INSTALL_PREFIX=/home/noha/mini_car_fixed/mini_car/install/navigation_lab
+[1.476s] Invoking command in '/home/noha/mini_car_fixed/mini_car/build/navigation_lab': CMAKE_PREFIX_PATH=/home/noha/mini_car_fixed/mini_car/install/robot_description:/home/noha/mini_car_fixed/mini_car/install/navigation_lab:/home/noha/mini_car_fixed/mini_car/install/robot_control:/home/noha/mini_car_fixed/mini_car/install/mini_car:/home/noha/mini_car_fixed/mini_car/install/def_controller:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/noha/mini_car_fixed/mini_car/build/navigation_lab -- -j20 -l20
+[1.528s] [ 50%] [32mBuilding CXX object CMakeFiles/cmd_vel_bridge.dir/src/cmd_vel_bridge.cpp.o[0m
+[6.826s] [100%] [32m[1mLinking CXX executable cmd_vel_bridge[0m
+[7.039s] [100%] Built target cmd_vel_bridge
+[7.048s] Invoked command in '/home/noha/mini_car_fixed/mini_car/build/navigation_lab' returned '0': CMAKE_PREFIX_PATH=/home/noha/mini_car_fixed/mini_car/install/robot_description:/home/noha/mini_car_fixed/mini_car/install/navigation_lab:/home/noha/mini_car_fixed/mini_car/install/robot_control:/home/noha/mini_car_fixed/mini_car/install/mini_car:/home/noha/mini_car_fixed/mini_car/install/def_controller:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --build /home/noha/mini_car_fixed/mini_car/build/navigation_lab -- -j20 -l20
+[7.049s] Invoking command in '/home/noha/mini_car_fixed/mini_car/build/navigation_lab': CMAKE_PREFIX_PATH=/home/noha/mini_car_fixed/mini_car/install/robot_description:/home/noha/mini_car_fixed/mini_car/install/navigation_lab:/home/noha/mini_car_fixed/mini_car/install/robot_control:/home/noha/mini_car_fixed/mini_car/install/mini_car:/home/noha/mini_car_fixed/mini_car/install/def_controller:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/noha/mini_car_fixed/mini_car/build/navigation_lab
+[7.063s] -- Install configuration: ""
+[7.064s] -- Execute custom install script
+[7.064s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/lib/navigation_lab/cmd_vel_bridge
+[7.077s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/maps/my_world_map.pgm
+[7.087s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/maps/my_world_map.yaml
+[7.097s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/maps/robotics_lab_map.pgm
+[7.106s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/maps/robotics_lab_map.yaml
+[7.117s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/launch/mapping.launch.py
+[7.126s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/launch/navigation.launch.py
+[7.137s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/config/mapper_params.yaml
+[7.147s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/config/nav2_params.yaml
+[7.157s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/lib/navigation_lab/make_map_from_sdf.py
+[7.166s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/ament_index/resource_index/package_run_dependencies/navigation_lab
+[7.177s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/ament_index/resource_index/parent_prefix_path/navigation_lab
+[7.187s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/environment/ament_prefix_path.sh
+[7.194s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/environment/ament_prefix_path.dsv
+[7.201s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/environment/path.sh
+[7.208s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/environment/path.dsv
+[7.214s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/local_setup.bash
+[7.223s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/local_setup.sh
+[7.229s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/local_setup.zsh
+[7.237s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/local_setup.dsv
+[7.246s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/package.dsv
+[7.254s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/ament_index/resource_index/packages/navigation_lab
+[7.262s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/cmake/navigation_labConfig.cmake
+[7.268s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/cmake/navigation_labConfig-version.cmake
+[7.274s] -- Symlinking: /home/noha/mini_car_fixed/mini_car/install/navigation_lab/share/navigation_lab/package.xml
+[7.283s] Invoked command in '/home/noha/mini_car_fixed/mini_car/build/navigation_lab' returned '0': CMAKE_PREFIX_PATH=/home/noha/mini_car_fixed/mini_car/install/robot_description:/home/noha/mini_car_fixed/mini_car/install/navigation_lab:/home/noha/mini_car_fixed/mini_car/install/robot_control:/home/noha/mini_car_fixed/mini_car/install/mini_car:/home/noha/mini_car_fixed/mini_car/install/def_controller:/opt/ros/jazzy/opt/gz_sim_vendor:/opt/ros/jazzy/opt/gz_sensors_vendor:/opt/ros/jazzy/opt/gz_physics_vendor:/opt/ros/jazzy/opt/sdformat_vendor:/opt/ros/jazzy/opt/gz_gui_vendor:/opt/ros/jazzy/opt/gz_transport_vendor:/opt/ros/jazzy/opt/gz_rendering_vendor:/opt/ros/jazzy/opt/gz_plugin_vendor:/opt/ros/jazzy/opt/gz_fuel_tools_vendor:/opt/ros/jazzy/opt/gz_msgs_vendor:/opt/ros/jazzy/opt/gz_common_vendor:/opt/ros/jazzy/opt/gz_math_vendor:/opt/ros/jazzy/opt/gz_utils_vendor:/opt/ros/jazzy/opt/gz_tools_vendor:/opt/ros/jazzy/opt/gz_ogre_next_vendor:/opt/ros/jazzy/opt/gz_dartsim_vendor:/opt/ros/jazzy/opt/gz_cmake_vendor:/opt/ros/jazzy DEBUGINFOD_URLS=https://debuginfod.ubuntu.com /usr/bin/cmake --install /home/noha/mini_car_fixed/mini_car/build/navigation_lab
